@@ -1,0 +1,27 @@
+{
+  "agent_name": "Weather Chat Agent",
+  "agent_id": "69a09db820f2d8662ce27bbf",
+  "agent_type": "text",
+  "accessor": "text",
+  "has_module_outputs": false,
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "AgentResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "response": {
+            "type": "string",
+            "description": "The weather information response text"
+          }
+        },
+        "required": ["response"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "sample_response_path": "result.response.message OR result.response.result.response",
+  "notes": "Perplexity sonar-pro model. Response is text-based. Access the weather response via result.response.message or parse JSON from result.response.result.response"
+}

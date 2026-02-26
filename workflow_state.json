@@ -1,0 +1,20 @@
+{
+  "agents": [
+    {
+      "agent_id": "69a09db820f2d8662ce27bbf",
+      "agent_name": "Weather Chat Agent",
+      "agent_type": "text",
+      "provider": "perplexity",
+      "model": "sonar-pro",
+      "temperature": 0.3,
+      "top_p": 1,
+      "has_tools": false,
+      "has_knowledge_base": false,
+      "has_image_output": false,
+      "has_voice": false,
+      "has_file_output": false
+    }
+  ],
+  "workflow_type": "single_agent",
+  "total_agents": 1
+}

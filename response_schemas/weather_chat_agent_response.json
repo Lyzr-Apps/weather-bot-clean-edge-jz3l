@@ -1,0 +1,14 @@
+{
+  "agent_name": "Weather Chat Agent",
+  "agent_id": "69a09db820f2d8662ce27bbf",
+  "description": "Conversational weather assistant that answers queries about current conditions, forecasts, and historical weather for any location using real-time web data. Maintains chat context for follow-up questions.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "response": "string"
+  },
+  "example_response": {
+    "response": "The weather information response text"
+  }
+}

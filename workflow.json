@@ -1,0 +1,34 @@
+{
+  "workflow": {
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "User Weather Query",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "weather_agent",
+        "type": "Agent",
+        "label": "Weather Chat Agent",
+        "nodeCategory": "agent"
+      },
+      {
+        "id": "output_node",
+        "type": "Output",
+        "label": "Weather Response",
+        "nodeCategory": "end"
+      }
+    ],
+    "edges": [
+      {
+        "source": "input_node",
+        "target": "weather_agent"
+      },
+      {
+        "source": "weather_agent",
+        "target": "output_node"
+      }
+    ]
+  }
+}
