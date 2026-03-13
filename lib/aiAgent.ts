@@ -110,15 +110,28 @@ export async function callAIAgent(
 
     const submitData = await submitRes.json()
 
-    // If submit itself failed or no task_id returned, return as-is
+    // If the server returned a completed response directly (no polling needed),
+    // or if submit failed, return the data as-is
     if (!submitData.task_id) {
-      return submitData.success === false
-        ? submitData
-        : {
-            success: false,
-            response: { status: 'error', result: {}, message: 'No task_id in response' },
-            error: 'No task_id in response',
-          }
+      // Direct completed response from wrapped agent (server did submit+poll)
+      if (submitData.success === true && submitData.response) {
+        return {
+          ...submitData,
+          agent_id,
+          user_id: submitData.user_id || options?.user_id,
+          session_id: submitData.session_id || options?.session_id,
+        }
+      }
+      // Submit failed
+      if (submitData.success === false) {
+        return submitData
+      }
+      // Unexpected: no task_id and no clear success/failure
+      return {
+        success: false,
+        response: { status: 'error', result: {}, message: 'No task_id in response' },
+        error: 'No task_id in response',
+      }
     }
 
     const { task_id, user_id, session_id } = submitData
